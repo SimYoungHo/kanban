@@ -1,0 +1,242 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f5f7;
+    margin: 0;
+    padding: 0;
+    /* Adjust for Auth UI */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Auth UI Styles --- */
+.hidden {
+    display: none !important;
+}
+
+.login-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(9, 30, 66, 0.04);
+}
+
+.login-modal {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 320px;
+    text-align: center;
+}
+
+.login-modal h2 {
+    color: #172b4d;
+    margin-top: 0;
+}
+
+.login-modal p {
+    color: #5e6c84;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.auth-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.auth-btn:hover {
+    opacity: 0.9;
+}
+
+.auth-btn.google {
+    background-color: #ffffff;
+    color: #757575;
+    border: 1px solid #dfe1e6;
+}
+
+.auth-btn.google:hover {
+    background-color: #fafbfc;
+}
+
+.auth-btn.github {
+    background-color: #24292e;
+    color: #ffffff;
+}
+
+/* --- Main App Layout --- */
+.main-app {
+    width: 100%;
+    max-width: 1000px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 940px; /* Align with board width */
+    margin: 0 auto 20px auto;
+}
+
+.header h1 {
+    color: #172b4d;
+    margin: 0;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background-color: #ebecf0;
+    color: #172b4d;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background-color: #dfe1e6;
+}
+
+/* --- Kanban Board Styles --- */
+.add-task-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.add-task-container input {
+    padding: 10px 15px;
+    border: 1px solid #dfe1e6;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 14px;
+}
+
+.add-task-container input:focus {
+    outline: none;
+    border-color: #4c9aff;
+    box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
+}
+
+.add-task-container button {
+    padding: 10px 20px;
+    background-color: #0052cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add-task-container button:hover {
+    background-color: #0043a6;
+}
+
+.board {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.column {
+    background-color: #ebecf0;
+    border-radius: 8px;
+    padding: 10px;
+    width: 300px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.column h2 {
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding-left: 5px;
+    color: #172b4d;
+}
+
+.task-list {
+    min-height: 100px;
+}
+
+.task-list.drag-over {
+    background-color: #dfe1e6;
+    border-radius: 4px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    cursor: grab;
+    user-select: none;
+    
+    /* Layout for text and buttons */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    word-break: break-word;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card.dragging {
+    opacity: 0.5;
+}
+
+.card-content {
+    flex-grow: 1;
+    font-size: 14px;
+    color: #172b4d;
+    line-height: 1.4;
+}
+
+.card-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.card-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px;
+    border-radius: 3px;
+    color: #6b778c;
+}
+
+.card-actions button:hover {
+    background-color: #ebecf0;
+    color: #172b4d;
+}

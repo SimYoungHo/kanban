@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board with Auth</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase SDK (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Login Modal Container -->
+    <div id="login-container" class="login-container">
+        <div class="login-modal">
+            <h2>로그인이 필요합니다</h2>
+            <p>칸반 보드를 사용하려면 먼저 로그인해주세요.</p>
+            <button id="btn-login-google" class="auth-btn google">Google로 로그인</button>
+            <button id="btn-login-github" class="auth-btn github">GitHub로 로그인</button>
+        </div>
+    </div>
+
+    <!-- Main Board UI (Hidden by default until authenticated) -->
+    <div id="main-app" class="main-app hidden">
+        <div class="header">
+            <div class="header-top">
+                <h1>칸반 보드</h1>
+                <button id="btn-logout" class="logout-btn">로그아웃</button>
+            </div>
+            
+            <div class="add-task-container">
+                <input type="text" id="new-task-input" placeholder="새로운 할 일 입력..." autocomplete="off">
+                <button id="add-task-btn">추가</button>
+            </div>
+        </div>
+
+        <div class="board">
+            <div class="column" id="todo">
+                <h2>To-Do</h2>
+                <div class="task-list"></div>
+            </div>
+            <div class="column" id="in-progress">
+                <h2>In-Progress</h2>
+                <div class="task-list"></div>
+            </div>
+            <div class="column" id="done">
+                <h2>Done</h2>
+                <div class="task-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
